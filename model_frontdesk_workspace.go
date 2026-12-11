@@ -3,7 +3,7 @@ Ory APIs
 
 # Introduction Documentation for all public and administrative Ory APIs. Administrative APIs can only be accessed with a valid Personal Access Token. Public APIs are mostly used in browsers.  ## SDKs This document describes the APIs available in the Ory Network. The APIs are available as SDKs for the following languages:  | Language       | Download SDK                                                     | Documentation                                                                        | | -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | | Dart           | [pub.dev](https://pub.dev/packages/ory_client)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/dart/README.md)       | | .NET           | [nuget.org](https://www.nuget.org/packages/Ory.Client/)          | [README](https://github.com/ory/sdk/blob/master/clients/client/dotnet/README.md)     | | Elixir         | [hex.pm](https://hex.pm/packages/ory_client)                     | [README](https://github.com/ory/sdk/blob/master/clients/client/elixir/README.md)     | | Go             | [github.com](https://github.com/ory/client-go)                   | [README](https://github.com/ory/sdk/blob/master/clients/client/go/README.md)         | | Java           | [maven.org](https://search.maven.org/artifact/sh.ory/ory-client) | [README](https://github.com/ory/sdk/blob/master/clients/client/java/README.md)       | | JavaScript     | [npmjs.com](https://www.npmjs.com/package/@ory/client)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript/README.md) | | JavaScript (With fetch) | [npmjs.com](https://www.npmjs.com/package/@ory/client-fetch)           | [README](https://github.com/ory/sdk/blob/master/clients/client/typescript-fetch/README.md) |  | PHP            | [packagist.org](https://packagist.org/packages/ory/client)       | [README](https://github.com/ory/sdk/blob/master/clients/client/php/README.md)        | | Python         | [pypi.org](https://pypi.org/project/ory-client/)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/python/README.md)     | | Ruby           | [rubygems.org](https://rubygems.org/gems/ory-client)             | [README](https://github.com/ory/sdk/blob/master/clients/client/ruby/README.md)       | | Rust           | [crates.io](https://crates.io/crates/ory-client)                 | [README](https://github.com/ory/sdk/blob/master/clients/client/rust/README.md)       | 
 
-API version: v1.22.102
+API version: v1.22.103
 Contact: support@ory.sh
 */
 
@@ -13,70 +13,89 @@ package client
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
-// checks if the KeysetPaginationResponseHeaders type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &KeysetPaginationResponseHeaders{}
+// checks if the FrontdeskWorkspace type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &FrontdeskWorkspace{}
 
-// KeysetPaginationResponseHeaders The `Link` HTTP header contains multiple links (`first`, `next`) formatted as: `<https://{project-slug}.projects.oryapis.com/admin/sessions?page_size=250&page_token=>; rel=\"first\"`  For details on pagination please head over to the [pagination documentation](https://www.ory.com/docs/ecosystem/api-design#pagination).
-type KeysetPaginationResponseHeaders struct {
-	// The Link HTTP Header  The `Link` header contains a comma-delimited list of links to the following pages:  - first: The first page of results. - next: The next page of results.  Pages are omitted if they do not exist. For example, if there is no next page, the `next` link is omitted. Examples:  </admin/sessions?page_size=250&page_token={last_item_uuid}; rel=\"first\",/admin/sessions?page_size=250&page_token=>; rel=\"next\"
-	Link *string `json:"link,omitempty"`
+// FrontdeskWorkspace struct for FrontdeskWorkspace
+type FrontdeskWorkspace struct {
+	Id string `json:"id"`
+	Name string `json:"name"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _KeysetPaginationResponseHeaders KeysetPaginationResponseHeaders
+type _FrontdeskWorkspace FrontdeskWorkspace
 
-// NewKeysetPaginationResponseHeaders instantiates a new KeysetPaginationResponseHeaders object
+// NewFrontdeskWorkspace instantiates a new FrontdeskWorkspace object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewKeysetPaginationResponseHeaders() *KeysetPaginationResponseHeaders {
-	this := KeysetPaginationResponseHeaders{}
+func NewFrontdeskWorkspace(id string, name string) *FrontdeskWorkspace {
+	this := FrontdeskWorkspace{}
+	this.Id = id
+	this.Name = name
 	return &this
 }
 
-// NewKeysetPaginationResponseHeadersWithDefaults instantiates a new KeysetPaginationResponseHeaders object
+// NewFrontdeskWorkspaceWithDefaults instantiates a new FrontdeskWorkspace object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewKeysetPaginationResponseHeadersWithDefaults() *KeysetPaginationResponseHeaders {
-	this := KeysetPaginationResponseHeaders{}
+func NewFrontdeskWorkspaceWithDefaults() *FrontdeskWorkspace {
+	this := FrontdeskWorkspace{}
 	return &this
 }
 
-// GetLink returns the Link field value if set, zero value otherwise.
-func (o *KeysetPaginationResponseHeaders) GetLink() string {
-	if o == nil || IsNil(o.Link) {
+// GetId returns the Id field value
+func (o *FrontdeskWorkspace) GetId() string {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Link
+
+	return o.Id
 }
 
-// GetLinkOk returns a tuple with the Link field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *KeysetPaginationResponseHeaders) GetLinkOk() (*string, bool) {
-	if o == nil || IsNil(o.Link) {
+func (o *FrontdeskWorkspace) GetIdOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Link, true
+	return &o.Id, true
 }
 
-// HasLink returns a boolean if a field has been set.
-func (o *KeysetPaginationResponseHeaders) HasLink() bool {
-	if o != nil && !IsNil(o.Link) {
-		return true
+// SetId sets field value
+func (o *FrontdeskWorkspace) SetId(v string) {
+	o.Id = v
+}
+
+// GetName returns the Name field value
+func (o *FrontdeskWorkspace) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
 	}
 
-	return false
+	return o.Name
 }
 
-// SetLink gets a reference to the given string and assigns it to the Link field.
-func (o *KeysetPaginationResponseHeaders) SetLink(v string) {
-	o.Link = &v
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *FrontdeskWorkspace) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Name, true
 }
 
-func (o KeysetPaginationResponseHeaders) MarshalJSON() ([]byte, error) {
+// SetName sets field value
+func (o *FrontdeskWorkspace) SetName(v string) {
+	o.Name = v
+}
+
+func (o FrontdeskWorkspace) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -84,11 +103,10 @@ func (o KeysetPaginationResponseHeaders) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o KeysetPaginationResponseHeaders) ToMap() (map[string]interface{}, error) {
+func (o FrontdeskWorkspace) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Link) {
-		toSerialize["link"] = o.Link
-	}
+	toSerialize["id"] = o.Id
+	toSerialize["name"] = o.Name
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -97,59 +115,82 @@ func (o KeysetPaginationResponseHeaders) ToMap() (map[string]interface{}, error)
 	return toSerialize, nil
 }
 
-func (o *KeysetPaginationResponseHeaders) UnmarshalJSON(data []byte) (err error) {
-	varKeysetPaginationResponseHeaders := _KeysetPaginationResponseHeaders{}
+func (o *FrontdeskWorkspace) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"id",
+		"name",
+	}
 
-	err = json.Unmarshal(data, &varKeysetPaginationResponseHeaders)
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varFrontdeskWorkspace := _FrontdeskWorkspace{}
+
+	err = json.Unmarshal(data, &varFrontdeskWorkspace)
 
 	if err != nil {
 		return err
 	}
 
-	*o = KeysetPaginationResponseHeaders(varKeysetPaginationResponseHeaders)
+	*o = FrontdeskWorkspace(varFrontdeskWorkspace)
 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "link")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
 		o.AdditionalProperties = additionalProperties
 	}
 
 	return err
 }
 
-type NullableKeysetPaginationResponseHeaders struct {
-	value *KeysetPaginationResponseHeaders
+type NullableFrontdeskWorkspace struct {
+	value *FrontdeskWorkspace
 	isSet bool
 }
 
-func (v NullableKeysetPaginationResponseHeaders) Get() *KeysetPaginationResponseHeaders {
+func (v NullableFrontdeskWorkspace) Get() *FrontdeskWorkspace {
 	return v.value
 }
 
-func (v *NullableKeysetPaginationResponseHeaders) Set(val *KeysetPaginationResponseHeaders) {
+func (v *NullableFrontdeskWorkspace) Set(val *FrontdeskWorkspace) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableKeysetPaginationResponseHeaders) IsSet() bool {
+func (v NullableFrontdeskWorkspace) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableKeysetPaginationResponseHeaders) Unset() {
+func (v *NullableFrontdeskWorkspace) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableKeysetPaginationResponseHeaders(val *KeysetPaginationResponseHeaders) *NullableKeysetPaginationResponseHeaders {
-	return &NullableKeysetPaginationResponseHeaders{value: val, isSet: true}
+func NewNullableFrontdeskWorkspace(val *FrontdeskWorkspace) *NullableFrontdeskWorkspace {
+	return &NullableFrontdeskWorkspace{value: val, isSet: true}
 }
 
-func (v NullableKeysetPaginationResponseHeaders) MarshalJSON() ([]byte, error) {
+func (v NullableFrontdeskWorkspace) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableKeysetPaginationResponseHeaders) UnmarshalJSON(src []byte) error {
+func (v *NullableFrontdeskWorkspace) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
